@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nehan — Computer Science student, developer and technology enthusiast." />
+  <title>Nehan | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: rgba(18, 27, 49, .78); --panel-solid: #121b31;
+      --text: #eef3ff; --muted: #a5b1c9; --line: rgba(174, 192, 226, .16);
+      --accent: #7c9cff; --accent2: #57e0c1; --shadow: 0 22px 70px rgba(0,0,0,.28);
+      --nav: rgba(11,16,32,.78);
+    }
+    body.light {
+      --bg: #f5f7fc; --panel: rgba(255,255,255,.82); --panel-solid: #fff;
+      --text: #17213a; --muted: #596780; --line: rgba(37,54,88,.14);
+      --accent: #496fe8; --accent2: #078d78; --shadow: 0 18px 55px rgba(37,54,88,.10);
+      --nav: rgba(245,247,252,.82);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.65; transition: background .25s, color .25s;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle at 15% 10%, rgba(91,126,255,.16), transparent 30%),
+                  radial-gradient(circle at 85% 35%, rgba(56,215,185,.10), transparent 28%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: var(--nav); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 850; letter-spacing: -.06em; font-size: 1.35rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn, .menu-btn {
+      border: 1px solid var(--line); color: var(--text); background: var(--panel);
+      width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+    }
+    .menu-btn { display: none; }
+    .hero { min-height: 660px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 50px; align-items: center; padding: 90px 0 75px; }
+    .eyebrow { color: var(--accent2); font-weight: 750; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; }
+    h1 { font-size: clamp(3.1rem, 7vw, 5.8rem); line-height: .99; letter-spacing: -.075em; margin: 18px 0 24px; }
+    .gradient { background: linear-gradient(110deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); font-size: 1.12rem; max-width: 650px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: transform .2s, border-color .2s; cursor: pointer; }
+    .btn:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .btn.primary { background: linear-gradient(110deg, var(--accent), #647ef0); color: white; border: 0; box-shadow: 0 12px 30px rgba(91,126,255,.22); }
+    .hero-card { padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-card::after { content: "</>"; position: absolute; right: 15px; top: -23px; font-size: 7rem; font-weight: 900; color: var(--accent); opacity: .08; }
+    .avatar { width: 86px; height: 86px; display: grid; place-items: center; border-radius: 24px; font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #071222; margin-bottom: 22px; }
+    .hero-card h3 { margin: 0 0 4px; font-size: 1.35rem; }
+    .hero-card p { color: var(--muted); margin: 0; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .fact { padding: 13px; border-radius: 14px; background: rgba(125,150,210,.08); border: 1px solid var(--line); }
+    .fact strong { display: block; font-size: 1.18rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 75px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; margin: 7px 0; }
+    .section-head p { color: var(--muted); max-width: 650px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .education { display: flex; gap: 16px; align-items: flex-start; }
+    .edu-mark { width: 45px; height: 45px; flex: 0 0 45px; border-radius: 13px; display: grid; place-items: center; background: rgba(124,156,255,.14); color: var(--accent); font-weight: 900; }
+    .education h3 { margin: 0 0 3px; font-size: 1.02rem; }
+    .education p { margin: 0; font-size: .92rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { font-size: .88rem; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(125,150,210,.06); }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card h3 { margin: 0 0 14px; }
+    .skill-card p { color: var(--muted); font-size: .9rem; margin: 14px 0 0; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { position: relative; overflow: hidden; transition: transform .22s, border-color .22s; }
+    .project:hover { transform: translateY(-5px); border-color: rgba(124,156,255,.55); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .project-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: rgba(124,156,255,.13); font-size: 1.35rem; }
+    .project-type { font-size: .75rem; color: var(--accent2); text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .project h3 { font-size: 1.28rem; margin: 0 0 8px; }
+    .project p { color: var(--muted); margin: 0 0 18px; }
+    .project .tag-list { margin-top: auto; }
+    .project { display: flex; flex-direction: column; }
+    .project .tag-list { margin-top: auto; }
+    .project-note { font-size: .78rem; color: var(--muted); margin-top: 14px; }
+    .timeline { border-left: 1px solid var(--line); margin-left: 8px; padding-left: 25px; display: grid; gap: 25px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--accent2); left: -31px; top: 8px; box-shadow: 0 0 0 5px var(--bg); }
+    .timeline-item h3 { margin: 0 0 4px; }
+    .timeline-item p { margin: 0; color: var(--muted); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .contact-card { display: flex; flex-direction: column; justify-content: center; }
+    .contact-card h3 { font-size: 1.7rem; margin: 0 0 10px; }
+    .contact-card p { color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .contact-hint { font-size: .83rem; color: var(--muted); }
+    footer { padding: 25px 0 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s, transform .65s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 75px; }
+      .hero-card { max-width: 520px; }
+      .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .skill-groups { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--panel-solid); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .hero { gap: 35px; padding: 65px 0 55px; }
+      h1 { font-size: clamp(3rem, 16vw, 4.5rem); }
+      section { padding: 58px 0; }
+      .projects, .skill-groups { grid-template-columns: 1fr; }
+      .panel { padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container">
+      <a class="brand" href="#home">nehan<span>.</span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science Student · Developer</div>
+        <h1>Building ideas<br />into <span class="gradient">useful tech.</span></h1>
+        <p class="hero-copy">I'm Nehan, a B.Tech Computer Science student interested in software development, AI-powered applications and solving practical problems with technology. I enjoy learning by building, experimenting and collaborating.</p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">N.</div>
+        <h3>Nehan</h3>
+        <p>Curious developer · Lifelong learner</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>8.29</strong><small>Current CGPA</small></div>
+          <div class="fact"><strong>3rd Year</strong><small>B.Tech · CSE</small></div>
+          <div class="fact"><strong>AI + Web</strong><small>Areas of interest</small></div>
+          <div class="fact"><strong>Build</strong><small>Learn by doing</small></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">A little about me</div><h2>Curiosity drives the process.</h2><p>I like understanding how things work, then turning that knowledge into projects that are practical, accessible and useful.</p></div>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <h3>Who I am</h3>
+            <p>I'm currently pursuing a Bachelor of Technology in Computer Science. My learning spans programming fundamentals, data structures, databases, web development, data analysis and computer vision. I am especially interested in the intersection of software engineering and AI.</p>
+            <p>My approach is simple: learn the fundamentals, build something real, test it, and improve it. I value clear problem-solving, teamwork and continuous growth.</p>
+            <div class="tag-list"><span class="tag">Problem solving</span><span class="tag">Team collaboration</span><span class="tag">Continuous learning</span><span class="tag">Product thinking</span></div>
+          </div>
+          <div class="panel reveal">
+            <div class="education">
+              <div class="edu-mark">V</div>
+              <div><h3>Vignan Institute of Technology</h3><p>B.Tech · Computer Science</p><p>Guntur, Andhra Pradesh</p><p><strong>Current CGPA: 8.29</strong></p></div>
+            </div>
+            <hr style="border:0;border-top:1px solid var(--line);margin:24px 0" />
+            <h3>What I'm exploring</h3>
+            <div class="tag-list"><span class="tag">Full-stack development</span><span class="tag">Generative AI</span><span class="tag">Backend APIs</span><span class="tag">Data analytics</span><span class="tag">DSA</span><span class="tag">Computer vision</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">My toolkit</div><h2>Technologies I'm working with.</h2><p>A growing toolkit built through coursework, practice and project work. This list reflects technologies explored, not a claim of expert-level proficiency.</p></div>
+        <div class="skill-groups">
+          <div class="panel skill-card reveal"><h3>Programming</h3><div class="tag-list"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">JavaScript</span></div><p>Building logic, strengthening fundamentals and practising data structures and algorithms.</p></div>
+          <div class="panel skill-card reveal"><h3>Web & Backend</h3><div class="tag-list"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">FastAPI</span></div><p>Exploring responsive interfaces, REST APIs and full-stack application workflows.</p></div>
+          <div class="panel skill-card reveal"><h3>Data & Tools</h3><div class="tag-list"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">MongoDB</span><span class="tag">Postman</span><span class="tag">Git</span></div><p>Working with data, visualisation, databases, API testing and developer tools.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Selected work & ideas</div><h2>Projects with a purpose.</h2><p>A mix of development work, hackathon exploration and problem statements I've been shaping. Project descriptions are intentionally concise and can be updated as the work evolves.</p></div>
+        <div class="projects">
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">✳</div><span class="project-type">Backend · AI integration</span></div>
+            <h3>Standard Sense</h3>
+            <p>Worked on a development task to integrate OpenRouter as an LLM provider into a FastAPI backend, using an environment variable for secure API-key configuration.</p>
+            <div class="tag-list"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">OpenRouter</span><span class="tag">API integration</span></div>
+            <div class="project-note">Development task · Hackathon repository</div>
+          </article>
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">⌁</div><span class="project-type">Fintech · Concept</span></div>
+            <h3>Adaptive Transaction Risk</h3>
+            <p>An idea for a fintech system that adapts transaction-risk checks to changing user and transaction patterns, aiming to make suspicious activity detection more context-aware.</p>
+            <div class="tag-list"><span class="tag">Fintech</span><span class="tag">Risk analysis</span><span class="tag">Machine learning</span></div>
+            <div class="project-note">Exploration / concept</div>
+          </article>
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">⚙</div><span class="project-type">Hackathon · Automation</span></div>
+            <h3>Smart Automation</h3>
+            <p>Exploring software-level automation as a hackathon direction, with a focus on reducing repetitive work through connected workflows and intelligent assistance.</p>
+            <div class="tag-list"><span class="tag">Automation</span><span class="tag">Workflow design</span><span class="tag">AI systems</span></div>
+            <div class="project-note">SIH 2026 direction · Team of six</div>
+          </article>
+          <article class="panel project reveal">
+            <div class="project-top"><div class="project-icon">♧</div><span class="project-type">Sustainability · Ideathon</span></div>
+            <h3>Agricultural & Animal Waste</h3>
+            <p>A sustainability ideathon concept focused on pollution associated with cattle and agricultural waste, and the opportunity to turn waste streams into more useful resources.</p>
+            <div class="tag-list"><span class="tag">Sustainability</span><span class="tag">Resource recovery</span><span class="tag">Environment</span></div>
+            <div class="project-note">Sustainability Ideathon 2025</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Learning journey</div><h2>Always moving forward.</h2><p>My current focus is strengthening the foundations that help me build better software.</p></div>
+        <div class="panel reveal">
+          <div class="timeline">
+            <div class="timeline-item"><h3>B.Tech in Computer Science</h3><p>Vignan Institute of Technology, Guntur · Currently in third year, with a CGPA of 8.29.</p></div>
+            <div class="timeline-item"><h3>Core computer science</h3><p>Studying data structures and algorithms, OOP, DBMS, operating systems, computer networks and computer architecture.</p></div>
+            <div class="timeline-item"><h3>Applied learning</h3><p>Practising Python data analysis, web development, API integration and computer vision through labs and project work.</p></div>
+            <div class="timeline-item"><h3>What's next</h3><p>Building stronger full-stack skills, shipping practical projects and preparing for software development opportunities.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Let's connect</div><h2>Have an idea? Let's build.</h2><p>I'm open to learning opportunities, collaborations, project discussions and connecting with fellow developers.</p></div>
+        <div class="contact-wrap">
+          <div class="panel contact-card reveal"><h3>Say hello.</h3><p>Feel free to reach out about a project, a hackathon team or an opportunity to learn and build together.</p><div class="contact-links"><a class="btn primary" href="mailto:your.email@example.com">Email me ↗</a><a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><p class="contact-hint">Replace the placeholder email and profile links with your actual details before publishing.</p></div>
+          <div class="panel reveal"><h3>Quick profile</h3><p><strong>Field</strong><br />Computer Science & Software Development</p><p><strong>Based in</strong><br />Andhra Pradesh, India</p><p><strong>Interests</strong><br />Full-stack development · AI applications · Problem solving</p><p><strong>Current focus</strong><br />Learning, building and preparing for industry opportunities.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Nehan. Built with HTML, CSS & JavaScript.</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navlinks = document.getElementById('navlinks');
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      themeToggle.textContent = document.body.classList.contains('light') ? '☾' : '☼';
+    });
+    menuToggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
